@@ -1,0 +1,19 @@
+name: Monitor Bitcoin
+
+on:
+  schedule:
+    - cron: '0 12 * * *'   # Roda todo dia ao meio-dia (UTC)
+  workflow_dispatch:
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run monitor
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+        run: python monitor_bitcoin.py
