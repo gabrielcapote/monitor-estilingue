@@ -75,7 +75,7 @@ def enviar_email(preco):
 # ============================================================
 # EXECUÇÃO
 # ============================================================
-if _name_ == "_main_":
+if __name__ == "__main__":
     print("Monitor Bitcoin — execução agendada")
     print(f"Alertas configurados: US$ {ALERTA_BAIXO:,.0f} / US$ {ALERTA_ALTO:,.0f}")
 
@@ -94,5 +94,6 @@ if _name_ == "_main_":
             print("E-mail enviado com sucesso.")
         else:
             print("Falha no envio do e-mail.")
+            raise SystemExit(1)
     else:
-        print(f"Preço fora da faixa de alerta. Nenhum e-mail enviado.")
+        print("Preço fora da faixa de alerta. Nenhum e-mail enviado.")
